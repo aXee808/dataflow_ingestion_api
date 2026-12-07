@@ -158,14 +158,4 @@ This project aims to explore several Data Engineering concepts:
 - Processing multiple independent API requests.
 - Preparing a pipeline architecture that can be adapted to Google Cloud Dataflow.
 
-## Possible Improvements
 
-Several enhancements could be implemented to make the pipeline more robust and production-ready:
-
-- Add retry mechanisms and exponential backoff for API requests.
-- Implement error handling and logging.
-- Use Apache Beam metrics to monitor API calls and processing statistics.
-- Improve parallel processing and API request throughput.
-- Separate raw and processed datasets into different data lake layers.
-- Add data validation and quality checks.
-- Deploy the pipeline to Google Cloud Dataflow.

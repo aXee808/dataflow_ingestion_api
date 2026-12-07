@@ -1,0 +1,6 @@
+apache-beam[gcp]==2.78.0
+pandas
+requests
+requests>=2.32.0,<3.0
+urllib3>=2.0.0,<3.0
+boto3

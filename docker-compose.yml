@@ -1,0 +1,58 @@
+
+services:
+
+  beam:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: apache-beam
+
+    volumes:
+      - ./pipelines:/app/pipelines
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./config/aws-config:/root/.aws/config:ro
+
+    working_dir: /app
+
+    environment:
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION}
+      AWS_CONFIG_FILE: ${AWS_CONFIG_FILE}
+
+    depends_on:
+      - rustfs
+
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
+
+  rustfs:
+    image: rustfs/rustfs:latest
+
+    container_name: rustfs
+
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+    environment:
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: "0.0.0.0:9000"
+      RUSTFS_CONSOLE_ADDRESS: "0.0.0.0:9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY}
+
+      RUSTFS_OBS_LOGGER_LEVEL: info
+
+    volumes:
+      - rustfs_data:/data
+
+    restart: unless-stopped
+
+volumes:
+  rustfs_data:
